@@ -4,14 +4,24 @@
       tags: ["Self-Hosted", "Web"]
       tagline: "Static photo albums from an ordinary folder hierarchy"
       description: "A static site generator for photographers, hikers and travellers that uses the filesystem as its source of truth. Supports maps, elevation profiles and multi-site publishing, with a lightweight admin interface for managing albums and uploads on the go."
+      features:
+        - "**Your folders are your albums:** Organize photos in ordinary folders on disk—no database lock-in, and easy to back up or move anytime."
+        - "**Multiple galleries from one place:** Host and manage several independent photo sites with separate themes and domains."
+        - "**Fast loading & RAW support:** Converts camera RAW files and photos into fast-loading web sizes while keeping your originals untouched."
+        - "**Built-in editing & travel maps:** Crop or adjust colors in the browser without altering originals, and display numbered GPS photo trails on interactive maps."
+        - "**Visitor-friendly viewer:** Fullscreen lightbox with camera details, resolution switching, and one-click ZIP album downloads."
       links:
         github: "https://github.com/antimatt3r/AlbumFS"
-        demo: "https://albumfs.somehow.work"
 
     - title: "Pixelchemy"
       tags: ["Web"]
       tagline: "A toolbox for practical image processing"
       description: "A growing collection of utilities including document enhancement, passport photo generation, background removal, smart resizing, poster printing and printable photo layouts."
+      features:
+        - "**Private & local:** Runs on your own hardware and automatically strips hidden location and camera metadata from every output."
+        - "**Clean document scans from phone photos:** Straightens skewed pages, removes cast shadows, and turns messy snapshots into crisp, flat PDFs."
+        - "**Passport photo studio:** Automatically frames faces to official proportions and tiles them onto standard 4×6\" or 5×7\" sheets with cut guides."
+        - "**Everyday image tools:** Resize images to exact file-size limits for portals, erase backgrounds, split images into multi-page posters, or compile printable photo albums."
       links:
         website: "https://pixelchemy.somehow.work"
 
@@ -21,6 +31,11 @@
       tags: ["Self-Hosted", "Web", "Offline"]
       tagline: "Generic medicine substitution for Indian pharmaceuticals"
       description: "An offline-first engine that maps commercial branded formulations to their active generic constituents, matching them directly with bio-equivalent, low-cost Jan Aushadhi (PMBJP) alternatives."
+      features:
+        - "**Instant offline lookup:** Search over 650,000 Indian brand-name medicines locally in milliseconds, even with typos or partial names."
+        - "**Exact generic matching:** Separates exact bio-equivalent substitutes (same active ingredients and strength) from alternative strengths or combinations."
+        - "**Jan Aushadhi & pharmacy prices:** Compares affordable PMBJP generic options side-by-side with live commercial pharmacy prices and availability."
+        - "**Fair per-unit pricing:** Automatically calculates the true price per tablet, capsule, or bottle across different pack sizes."
       links:
         website: "https://aushadh.somehow.work"
 
@@ -28,6 +43,11 @@
       tags: ["Self-Hosted", "Web"]
       tagline: "Sovereign personal and family medical vault"
       description: "A self-hosted personal and family health records vault designed for privacy-first storage of clinical summaries, diagnostic reports, and medical documents with immutable deduplication."
+      features:
+        - "**Drop-and-sort inbox:** Drop PDFs or phone photos of reports and prescriptions; Swastha reads them locally and suggests which family member and category they belong to."
+        - "**Safe, duplicate-free archive:** Keeps untouched originals alongside clean, upright copies and prevents storing the same file twice."
+        - "**Automatic lab value tracking:** Pulls out key test results (diabetes, thyroid, cholesterol, liver, kidney, blood counts) and flags out-of-range readings."
+        - "**Health trends & home logs:** Combines lab reports with manual home readings (blood pressure, sugar, weight, SpO2) into clear trend charts."
       links: {}
 
 - category: "Utilities & Security"
@@ -36,6 +56,11 @@
       tags: ["Self-Hosted", "Web", "CLI", "Offline"]
       tagline: "Recover password-protected PDFs"
       description: "Attempts to decrypt password-protected PDF files using a configurable password library. Successful passwords can be remembered for future runs, making bulk recovery straightforward when dealing with recurring documents."
+      features:
+        - "**Private in-memory unlocking:** Unlocks PDFs entirely in memory without writing unencrypted copies to disk."
+        - "**Batch recovery & pass-through:** Unlock dozens of files at once in the browser or via CLI, while passing already-unlocked PDFs through untouched."
+        - "**Remembers working passwords:** Optionally saves successful passwords so recurring statements and bills unlock automatically next time."
+        - "**Clean summary & bulk download:** Shows which files succeeded or failed and lets you download all unlocked PDFs in one go."
       links:
         github: "https://github.com/antimatt3r/unbolt"
         demo: "https://unbolt.somehow.work"
@@ -44,23 +69,34 @@
       tags: ["Library"]
       tagline: "Unified, provider-agnostic secret resolution"
       description: "A CLI and Python toolkit for fetching secrets across different backends using standard, queryable URI strings. Allows centralization of secrets and safe checking in of config files."
+      features:
+        - "**One URI format for all secrets:** Reference credentials with `secret://<backend>/<path>` so config files stay decoupled from any specific vault."
+        - "**Built-in backends:** Works out of the box with local JSON files and Vaultwarden (Bitwarden-compatible) vaults."
+        - "**CLI & Python library:** Resolve single secrets in shell scripts, hydrate `.env` or YAML templates in-place, or use `SecretManager` directly in Python."
+        - "**Safe & extensible:** Easy to add custom backends, with error handling that never leaks secret values into logs."
       links: {}
 
     - title: "Basecamp"
       tags: ["Self-Hosted"]
       tagline: "Declarative, zero-bloat container orchestration for the modern homelab."
       description: "A lightweight control plane that manages multi-node Docker deployments with simple YAML definitions, NAS-based failover, reverse proxy synchronization, and live update tracking—without the overhead of Kubernetes. Specially built for unreliable, hetrogenous and cheap infra."
+      features:
+        - "**Simple YAML across multiple nodes:** Define services and hosts once; Basecamp deploys to local or remote machines over Docker sockets, TCP, or SSH."
+        - "**Storage safety checks:** Separates shared NAS and local storage, and verifies mounts before starting containers to avoid data corruption."
+        - "**Safe updates & auto-rollback:** Checks for image updates, snapshots volumes before upgrading, and rolls back automatically if a container fails health checks."
+        - "**Automatic failover & proxy sync:** Moves services to healthy nodes if a machine goes down and keeps Caddy, Nginx Proxy Manager, or Pangolin routes in sync."
       links: {}
 
     - title: "PaperStation"
       tags: ["Self-Hosted", "Web"]
-      tagline: "Resilient home print orchestrator and document transformation service"
-      description: "A multi-tier print orchestrator and document processing pipeline that normalizes uploads, performs image cleanup and imposition, manages manual duplex printing across local hardware, and provides live status monitoring."
+      tagline: "A self-hosted home print and scan hub that gives older, basic hardware modern powers."
+      description: "Most basic home printers and scanners require bloated vendor apps, lack double-sided printing, and make simple tasks unnecessarily frustrating. PaperStation turns any printer or scanner into a shared, browser-accessible appliance on your home network. It handles the math for foolproof manual double-sided printing, guides you through two-sided ID scans, and automates common photo layouts—all without installing drivers on your phones or laptops."
       features:
-        - "**Network discovery isolation:** Sole public AirPrint/mDNS broadcaster eliminates discovery spam across dynamic KVM nodes."
-        - "**Multi-tier ingestion pipeline:** Auto-routing for monochrome laser, colour ink, and manual duplex drop-folders."
-        - "**Document transformation:** Contrast thresholding, deskew, and 1/2/4-up page imposition with auto-conversion to standard A4."
-        - "**Manual duplex state machine:** SQLite persistence across restarts with printer tray-specific paper flip guidance."
+        - "**Foolproof manual duplex printing:** Prints multi-page documents on single-sided printers with a predictable paper flip—handling page order, odd page counts, and 1, 2, or 4-up layouts automatically."
+        - "**Smart flatbed & ID scanning:** Scan straight to your browser via SANE with guided two-sided ID card mode, automatic multi-document flatbed splitting, and edge-erase bezel cleanup."
+        - "**Built-in photo workflows:** Auto-crop and tile biometric passport photos onto 4x6 or A4 sheets, or generate quick grid collages with live print preview."
+        - "**Temporary document stash:** Scans and print jobs stay available locally for 3 days by default (with pinning for keepers), letting you re-download or Quick Copy without re-scanning."
+        - "**Installable PWA & zero-setup:** Works as a share-sheet target on phones and desktop file managers, using standard CUPS & SANE behind the scenes without manufacturer bloatware."
       links: {}
 
 - category: "Personal Finance"
@@ -69,6 +105,11 @@
       tags: ["Web"]
       tagline: "Simplifying cryptocurrency tax reporting in India"
       description: "Generates capital gains reports required for Indian income tax filing from supported exchange exports. Designed to make tax reporting repeatable, transparent and less error-prone."
+      features:
+        - "**Exchange report import:** Imports and normalizes CoinDCX (Spot and Instant) trade exports into a persistent transaction ledger."
+        - "**FIFO cost-basis calculation:** Matches buys, sells, fees, and TDS using First-In, First-Out rules per financial year."
+        - "**Indian tax compliance:** Built for the April–March financial year, including 30% VDA tax (Section 115BBH) and 1% TDS tracking (Section 194S)."
+        - "**Live portfolio & Excel export:** Tracks current holdings and unrealized P&L with live prices, and exports downloadable `.xlsx` tax reports."
       links:
         website: "https://crypto-tax-hub.somehow.work"
 
@@ -76,6 +117,11 @@
       tags: ["Self-Hosted", "Web", "Offline"]
       tagline: "Make informed EPF and NPS contribution decisions"
       description: "Models contribution strategies to help maximize long-term wealth accumulation while accounting for EPF and NPS allocations under current Indian regulations."
+      features:
+        - "**Spots hidden tax traps:** Accounts for the ₹2.5L employee EPF interest tax and ₹7.5L combined employer contribution cap."
+        - "**3-step salary restructuring:** Compares your current EPF setup against a minimum EPF floor, Corporate NPS maximization, and alternate market investments."
+        - "**Old vs. New Tax Regime:** Models Corporate NPS tax deductions (10% Old / 14% New) alongside your tax slab and long-term capital gains."
+        - "**Liquid vs. locked wealth:** Clearly separates money you can access anytime from locked retirement funds."
       links:
         website: "https://epf-optimizer.somehow.work"
         github: "https://github.com/antimatt3r/epf-optimizer"

@@ -34,8 +34,12 @@
       {{ end }}
       {{ if or .links .screenshots }}
       <nav class="project-links">
-        {{ range $key, $url := .links }}
-          <a href="{{ $url }}" class="project-link" target="_blank" rel="noopener">{{ $key | humanize }}</a>
+        {{ $links := .links }}
+        {{ range slice "website" "demo" "github" }}
+          {{ $key := . }}
+          {{ with index $links $key }}
+            <a href="{{ . }}" class="project-link" target="_blank" rel="noopener">{{ $key | humanize }}</a>
+          {{ end }}
         {{ end }}
         {{ if .screenshots }}
           <button type="button"
