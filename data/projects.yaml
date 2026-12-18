@@ -82,9 +82,9 @@
       description: "A lightweight control plane that manages multi-node Docker deployments with simple YAML definitions, NAS-based failover, reverse proxy synchronization, and live update tracking—without the overhead of Kubernetes. Specially built for unreliable, hetrogenous and cheap infra."
       features:
         - "**Simple YAML across multiple nodes:** Define services and hosts once; Basecamp deploys to local or remote machines over Docker sockets, TCP, or SSH."
-        - "**Storage safety checks:** Separates shared NAS and local storage, and verifies mounts before starting containers to avoid data corruption."
+        - "**Automatic reverse proxy sync:** Creates and updates proxy routes and SSL entries automatically in Caddy, Nginx Proxy Manager, or Pangolin whenever you add or change a service."
         - "**Safe updates & auto-rollback:** Checks for image updates, snapshots volumes before upgrading, and rolls back automatically if a container fails health checks."
-        - "**Automatic failover & proxy sync:** Moves services to healthy nodes if a machine goes down and keeps Caddy, Nginx Proxy Manager, or Pangolin routes in sync."
+        - "**Storage safety checks:** Separates shared NAS and local storage, and verifies mounts before starting containers to avoid data corruption."
       links: {}
 
     - title: "PaperStation"
