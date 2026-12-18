@@ -10,7 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}"
 
 echo "==> Building Docker image: ${IMAGE_NAME}..."
-docker build -t "${IMAGE_NAME}" .
+docker build --build-arg HUGO_ENV=development -t "${IMAGE_NAME}" .
 
 # Stop and remove existing container if running
 if docker ps -a --format '{{.Names}}' | grep -Eq "^${CONTAINER_NAME}\$"; then

@@ -2,3 +2,8 @@ baseURL: "https://somehow.work/"
 languageCode: "en-us"
 title: "somehow.work"
 disableKinds: ["taxonomy", "term"] # Keep site static and simple
+enableRobotsTXT: true
+
+params:
+  author: "Gururaj Krishnamurthy"
+  description: "A catalog of independently engineered software projects, self-hosted tools, and technical experiments by Gururaj Krishnamurthy."

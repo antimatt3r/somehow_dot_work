@@ -3,7 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+  {{- $pageTitle := cond (or .IsHome (eq .Title .Site.Title)) .Site.Title (printf "%s — %s" .Title .Site.Title) -}}
+  {{- $pageDesc := .Description | default .Site.Params.description -}}
+  <title>{{ $pageTitle }}</title>
+  <meta name="description" content="{{ $pageDesc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $pageTitle }}">
+  <meta property="og:description" content="{{ $pageDesc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ $pageTitle }}">
+  <meta name="twitter:description" content="{{ $pageDesc }}">
   
   {{ $styles := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
@@ -11,6 +23,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet">
+  {{ if .IsHome }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ .Site.Title }}",
+    "url": "{{ .Site.BaseURL }}",
+    "description": "{{ $pageDesc }}",
+    "author": {
+      "@type": "Person",
+      "name": "{{ .Site.Params.author }}",
+      "url": "https://gururaj.in/",
+      "sameAs": [
+        "https://github.com/antimatt3r",
+        "https://www.linkedin.com/in/gururajk/",
+        "https://gururaj.in/"
+      ]
+    }
+  }
+  </script>
+  {{ end }}
+  {{ if hugo.IsProduction }}
+  <script defer src="https://analytics.somehow.work/stats.js" data-website-id="74286807-eed4-4370-8aa4-a8f6fbe4a1a6"></script>
+  {{ end }}
 </head>
 <body>
   {{ partial "header.html" . }}

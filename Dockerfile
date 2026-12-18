@@ -7,6 +7,8 @@ WORKDIR /src
 
 COPY . .
 
+ARG HUGO_ENV=production
+ENV HUGO_ENV=${HUGO_ENV}
 RUN hugo --minify
 
 # Stage 2: Serve the website using Nginx
