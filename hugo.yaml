@@ -7,3 +7,12 @@ enableRobotsTXT: true
 params:
   author: "Gururaj Krishnamurthy"
   description: "A catalog of independently engineered software projects, self-hosted tools, and technical experiments by Gururaj Krishnamurthy."
+
+menu:
+  main:
+    - name: "Services"
+      url: "/services/"
+      weight: 10
+    - name: "About"
+      url: "/#about"
+      weight: 20

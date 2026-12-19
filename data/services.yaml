@@ -1,0 +1,15 @@
+- title: "Practical AI Workflows & AI-Assisted Engineering"
+  summary: "Turning AI hype into reliable systems—from AI-native internal workflows and document/data pipelines to AI-assisted SDLC setups (spec-driven coding, automated reviews, and repeatable agent workflows) that speed up delivery without sacrificing control. Also covers targeted automation for repetitive ops and reporting."
+  tags: ["AI Workflows", "AI-SDLC", "Automation"]
+
+- title: "Custom Internal Tools & Business Dashboards"
+  summary: "Replacing messy spreadsheets, manual WhatsApp tracking, and disconnected systems with simple, tailored web tools and dashboards (asset tracking, operations workflows, telemetry/IoT monitoring, and reporting) built around how your team actually works."
+  tags: ["Internal Tools", "Dashboards", "IoT / Ops"]
+
+- title: "Web Presence & Lightweight Digital Setup"
+  summary: "Designing, building, and launching fast, low-maintenance websites (with clean analytics, inquiry flows, and QR/print collateral) and helping teams set up affordable, privacy-friendly cloud hosting instead of overpaying for bloated SaaS subscriptions."
+  tags: ["Websites", "Self-Hosting", "Analytics"]
+
+- title: "Architecture Reviews & Technical Advisory (Fractional)"
+  summary: "Helping founders and small engineering teams untangle technical bottlenecks, plan infrastructure migrations, choose the right stack before building, or review vendor proposals—without the cost of hiring a full-time principal architect or CTO."
+  tags: ["Advisory", "Architecture", "Fractional"]

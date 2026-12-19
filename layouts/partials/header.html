@@ -1,8 +1,10 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a href="#" class="site-title">somehow.work</a>
+    <a href="{{ "/" | relURL }}" class="site-title">somehow.work</a>
     <nav class="site-nav">
-      <a href="#about" class="nav-link">About</a>
+      {{ range site.Menus.main }}
+      <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
+      {{ end }}
     </nav>
   </div>
 </header>

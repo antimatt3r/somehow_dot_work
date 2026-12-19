@@ -1,0 +1,41 @@
+{{ define "main" }}
+<section class="hero-section">
+  <h1 class="category-heading">{{ .Title }}</h1>
+  <p class="hero-intro">
+    I work with founders, small teams, and businesses to design practical software, untangle technical bottlenecks, and ship reliable systems without unnecessary complexity.
+  </p>
+</section>
+
+<section class="project-group">
+  <div class="project-grid">
+    {{ range site.Data.services }}
+    <article class="project-card">
+      <header class="card-header">
+        <h2 class="project-title">{{ .title }}</h2>
+        {{ with .tags }}
+          <div class="badge-group">
+            {{ range . }}
+              <span class="delivery-badge">{{ . }}</span>
+            {{ end }}
+          </div>
+        {{ end }}
+      </header>
+      <p class="project-description">{{ .summary }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="about-section">
+  <h2 class="category-heading about-title">Get in Touch</h2>
+  <div class="about-content">
+    <p>
+      Have a project in mind, or want to discuss how we can work together? Reach out directly and we can take it from there.
+    </p>
+    <div class="about-links">
+      <a href="mailto:gururaj@somehow.work" class="about-link">gururaj@somehow.work</a>
+      <a href="https://www.linkedin.com/in/gururajk/" class="about-link" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+{{ end }}
